@@ -1,7 +1,7 @@
 "use client";
 /* The whole one-page portfolio. Markup is rendered from content/site.js;
    all motion and interaction is started from lib/motion.js once the page is on screen. */
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { SITE, STATS, SHOW_WORK, PILLS, SERVICES, SKILLS, TOOLS, TOOL_STATUS } from "@/content/site";
 import { initMotion } from "@/lib/motion";
 import { d, ArrowUpRight, Background, Nav, Footer } from "@/components/Chrome";
@@ -17,25 +17,44 @@ function ToolRow({ list }) {
   ));
 }
 
+/* the angular D emblem: same shape as public/assets/brand-emblem.svg (SITE.logo), inlined so the loader can draw it */
+const EMBLEM = "M95 505 224 138 414 151 248 161 153 460 352 410 512 254 480 226 315 202 481 206 532 254 372 422Z";
+
 export default function Portfolio() {
   useEffect(() => initMotion(), []);
   const half = Math.ceil(TOOLS.length / 2);
   const words = SITE.loaderWords;
-  const digit = <div className="ld-digit"><div className="ld-strip">{"0123456789".split("").map(n => <span key={n}>{n}</span>)}</div></div>;
 
   return (
     <>
-      {/* ============ LOADER (counter + word reveal + glitch exit) ============ */}
-      <div className="loader" id="loader" aria-hidden="true">
-        <div className="loader-veil" />
-        <div className="loader-count" id="ldCount">{digit}{digit}{digit}<span className="ld-pct">%</span></div>
-        <div className="loader-center">
-          <p className="loader-words" id="ldWords">
-            {words.map((w, i) => <span key={i} className={"ld-word" + (i === words.length - 1 ? " red" : "")}>{w}</span>)}
+      {/* ============ LOADER (emblem draws itself, tagline rises, veil splits; timed in lib/motion.js) ============ */}
+      <div className="loader" id="loader">
+        <div className="ld-veil" aria-hidden="true"><i /><i /></div>
+        <div className="ld-glow" aria-hidden="true" />
+        <div className="ld-stage" aria-hidden="true">
+          <svg className="ld-mark" viewBox="80 120 470 400">
+            <defs>
+              <linearGradient id="ldFill" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" style={{ stopColor: "var(--accent-deep)" }} /><stop offset=".45" style={{ stopColor: "var(--accent)" }} /><stop offset="1" style={{ stopColor: "var(--glow)" }} />
+              </linearGradient>
+              <linearGradient id="ldSweep" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".75" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+              </linearGradient>
+              <clipPath id="ldClip"><path d={EMBLEM} /></clipPath>
+            </defs>
+            <path className="ld-fill" d={EMBLEM} fill="url(#ldFill)" />
+            <g clipPath="url(#ldClip)"><g transform="skewX(-18)"><rect className="ld-sweep" x="0" y="100" width="120" height="440" fill="url(#ldSweep)" /></g></g>
+            <path className="ld-line" d={EMBLEM} pathLength="1" />
+            <path className="ld-spark" d={EMBLEM} pathLength="1" />
+          </svg>
+          <p className="ld-tag">
+            {words.map((w, i) => <Fragment key={i}>{i ? " " : ""}<span className="ld-w"><span style={{ "--i": i }} className={i === words.length - 1 ? "red" : undefined}>{w}</span></span></Fragment>)}
           </p>
-          {[0, 1, 2, 3, 4].map(i => <p key={i} className="ld-frag">{words.join(" ")}</p>)}
         </div>
-        <div className="loader-bar" id="ldBar" />
+        <svg className="ld-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="58" y1="0" x2="42" y2="100" pathLength="1" /></svg>
+        <p className="ld-meta" aria-hidden="true"><span>{SITE.name}</span><b id="ldPct">000</b></p>
+        <div className="ld-bar" id="ldBar" aria-hidden="true" />
+        <button type="button" className="ld-skip" id="ldSkip">Skip intro<kbd>Esc</kbd></button>
       </div>
 
       <Background />

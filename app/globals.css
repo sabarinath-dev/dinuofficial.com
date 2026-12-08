@@ -95,44 +95,68 @@ section{position:relative;z-index:1}
 .h2{font-size:clamp(3rem,7vw,4.5rem);font-weight:900;letter-spacing:-.025em;text-transform:uppercase;color:var(--ink);line-height:1}
 .bar{width:5rem;height:6px;background:var(--accent-deep);border-radius:99px;margin-top:.75rem}
 
-/* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:200;color:var(--ink);user-select:none;overflow:hidden;--lr:var(--glow);--lc:var(--ember)}
-.loader-veil{position:absolute;inset:0;background:#000}
-.loader-count{position:absolute;top:clamp(1rem,3vw,2.5rem);left:clamp(1rem,3vw,2.5rem);font-weight:700;letter-spacing:-.06em;font-variant-numeric:tabular-nums;font-size:clamp(4.5rem,14vw,12rem);line-height:1;display:flex}
-.ld-digit{height:1em;overflow:hidden}
-.ld-strip{display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.6,0,.2,1)}
-.ld-strip>span{height:1em;line-height:1;display:block}
-.ld-pct{font-size:.3em;margin-top:.25em;margin-left:.1em;color:var(--lr)}
-.loader-center{position:absolute;inset:0;display:grid;place-items:center;padding:0 1.5rem}
-.loader-center>p{grid-area:1/1}
-.loader-words,.ld-frag{text-align:center;text-transform:uppercase;letter-spacing:.06em;max-width:60rem;font-size:clamp(1.1rem,3.4vw,2.6rem);font-weight:500;line-height:1.25}
-.ld-word{display:inline-block;margin:0 .22em;opacity:0;transition:opacity .26s}
-.ld-word.on{opacity:1}
-.ld-word.red{color:var(--lr)}
-.ld-frag{opacity:0}
-.ld-frag:nth-of-type(2){clip-path:inset(0 0 80%)}
-.ld-frag:nth-of-type(3){clip-path:inset(20% 0 60%);--dx:-1}
-.ld-frag:nth-of-type(4){clip-path:inset(40% 0)}
-.ld-frag:nth-of-type(5){clip-path:inset(60% 0 20%);--dx:-1}
-.ld-frag:nth-of-type(6){clip-path:inset(80% 0 0)}
-.loader-bar{position:absolute;left:0;bottom:0;height:2px;background:var(--lr);box-shadow:0 0 12px var(--lr);width:0}
-.loader.out{pointer-events:none}
-.loader.out .loader-words{animation:fadeOut .12s steps(2) forwards}
-.loader.out .ld-frag{animation:fragOut .7s cubic-bezier(.6,0,.4,1) forwards}
-.loader.out .ld-frag:nth-of-type(3){animation-delay:40ms}
-.loader.out .ld-frag:nth-of-type(4){animation-delay:20ms}
-.loader.out .ld-frag:nth-of-type(5){animation-delay:80ms}
-.loader.out .loader-count,.loader.out .loader-bar{animation:fadeOut .3s steps(3) forwards}
-.loader.out .loader-veil{animation:veilOut 1s ease-in forwards}
-@keyframes fadeOut{to{opacity:0}}
-@keyframes fragOut{0%{opacity:1;transform:none}30%{opacity:1;transform:translateX(calc(var(--dx,1)*24px));text-shadow:3px 0 var(--lr),-3px 0 var(--lc)}100%{opacity:0;transform:translateX(calc(var(--dx,1)*120px));filter:blur(6px)}}
-@keyframes veilOut{
-  0%{opacity:1;clip-path:none}
-  20%{opacity:.95;clip-path:polygon(0 0,100% 0,100% 30%,0 30%,0 36%,100% 36%,100% 100%,0 100%)}
-  35%{opacity:.8;box-shadow:inset 6px 0 0 var(--lr),inset -6px 0 0 var(--lc);transform:translate(-12px)}
-  45%{opacity:.9;clip-path:polygon(0 0,100% 0,100% 62%,0 62%,0 70%,100% 70%,100% 100%,0 100%);transform:translate(8px)}
-  60%{opacity:.5;clip-path:none;transform:none}
-  100%{opacity:0}}
+/* ---------- loader: the emblem draws itself, fills, the tagline rises, then the veil splits ----------
+   Timeline (ms from .play): glow 0-900 · outline 150-1450 · fill + flash 1250-1700 · sweep 1600-2300
+   tagline 1650-2500 · lib/motion.js adds .out at ~3000 (or on skip). */
+.loader{position:fixed;inset:0;z-index:200;color:var(--ink);user-select:none;overflow:hidden;cursor:pointer}
+.ld-veil>i{position:absolute;inset:0;background:var(--bg)}
+.ld-veil>i:first-child{clip-path:polygon(0 0,58.2% 0,42.2% 100%,0 100%)}
+.ld-veil>i:last-child{clip-path:polygon(57.8% 0,100% 0,100% 100%,41.8% 100%)}
+.ld-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(38vmax 30vmax at 50% 44%,rgba(var(--accent-rgb),.22),rgba(var(--deep-rgb),.12) 45%,transparent 72%)}
+.ld-glow::after{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.ld-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.6rem,4vh,2.6rem);padding:0 1.5rem}
+.ld-mark{width:clamp(150px,34vmin,290px);height:auto;overflow:visible}
+.ld-line,.ld-spark{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ld-line{stroke:var(--glow);stroke-width:2.6;stroke-dasharray:1 2;stroke-dashoffset:1}
+.ld-spark{stroke:#fff;stroke-width:5;stroke-dasharray:.035 2;stroke-dashoffset:.035;opacity:0;filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--accent))}
+.ld-fill{opacity:0}
+.ld-sweep{transform:translateX(-200px)}
+.ld-tag{text-wrap:balance;word-spacing:.3em;font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1rem,2.9vw,2.1rem);line-height:1.15;text-align:center;max-width:46rem}
+.ld-w{display:inline-block;overflow:hidden;padding:.06em 0}
+.ld-w>span{display:inline-block;transform:translateY(110%)}
+.ld-w .red{color:var(--accent);text-shadow:0 0 24px rgba(var(--glow-rgb),.45)}
+.ld-meta{position:absolute;left:clamp(1rem,3vw,2.5rem);right:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2rem);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.2em;color:var(--dim);opacity:0}
+.ld-meta b{font-weight:500;color:var(--tint);font-variant-numeric:tabular-nums}
+.ld-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--glow));box-shadow:0 0 12px var(--glow)}
+.ld-skip{position:absolute;top:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2.5rem);font:500 .75rem/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);background:rgba(var(--panel-rgb),.6);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:.7rem 1rem;min-height:44px;cursor:pointer;opacity:0;transition:color .25s,border-color .25s}
+.ld-skip:hover,.ld-skip:focus-visible{color:var(--ink);border-color:var(--hover-border)}
+.ld-skip:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ld-skip kbd{font:inherit;color:var(--dim);margin-left:.6em}
+.ld-seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ld-seam line{stroke:var(--glow);stroke-width:.25;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 8px var(--glow))}
+
+/* play */
+.loader.play .ld-glow{animation:ldFade .9s ease-out forwards}
+.loader.play .ld-mark{animation:ldMark 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+.loader.play .ld-line{animation:ldDraw 1.3s cubic-bezier(.65,0,.35,1) .15s forwards,ldDim .6s ease 1.45s forwards}
+.loader.play .ld-spark{animation:ldSpark 1.3s cubic-bezier(.65,0,.35,1) .15s forwards}
+.loader.play .ld-fill{animation:ldFill .5s ease-out 1.25s forwards}
+.loader.play .ld-sweep{animation:ldSweep .75s cubic-bezier(.5,0,.3,1) 1.6s forwards}
+.loader.play .ld-w>span{animation:ldRise .7s cubic-bezier(.2,.8,.2,1) calc(1.65s + var(--i) * .085s) forwards}
+.loader.play .ld-meta,.loader.play .ld-skip{animation:ldFade .5s ease .35s forwards}
+@keyframes ldFade{to{opacity:1}}
+@keyframes ldMark{0%{transform:scale(.9);filter:drop-shadow(0 0 0 transparent)}66%{transform:scale(.94);filter:drop-shadow(0 0 0 transparent)}74%{transform:scale(1.03);filter:drop-shadow(0 0 34px rgba(var(--glow-rgb),.75)) brightness(1.5)}100%{transform:scale(1);filter:drop-shadow(0 0 18px rgba(var(--accent-rgb),.35)) brightness(1)}}
+@keyframes ldDraw{to{stroke-dashoffset:0}}
+@keyframes ldDim{to{opacity:.35}}
+@keyframes ldSpark{0%{opacity:1;stroke-dashoffset:.035}92%{opacity:1}100%{opacity:0;stroke-dashoffset:-.965}}
+@keyframes ldFill{0%{opacity:0}40%{opacity:1}100%{opacity:1}}
+@keyframes ldSweep{to{transform:translateX(560px)}}
+@keyframes ldRise{to{transform:none}}
+
+/* exit: the emblem flies past the camera, the veil cracks along the emblem's slant and parts */
+.loader.out{pointer-events:none;cursor:default}
+.loader.out .ld-stage{animation:ldThrough .8s cubic-bezier(.7,0,.84,0) forwards}
+.loader.out .ld-tag{animation:ldTagOut .35s ease-in forwards}
+.loader.out .ld-glow,.loader.out .ld-meta,.loader.out .ld-bar,.loader.out .ld-skip{animation:ldOut .4s ease forwards}
+.loader.out .ld-seam line{animation:ldSeam .55s cubic-bezier(.7,0,.3,1) .12s forwards}
+.loader.out .ld-veil>i:first-child{animation:ldPartL 1s cubic-bezier(.76,0,.24,1) .36s forwards}
+.loader.out .ld-veil>i:last-child{animation:ldPartR 1s cubic-bezier(.76,0,.24,1) .36s forwards}
+@keyframes ldThrough{to{transform:scale(6);opacity:0;filter:blur(10px)}}
+@keyframes ldTagOut{to{transform:translateY(-1.2em);opacity:0;filter:blur(6px)}}
+@keyframes ldOut{to{opacity:0}}
+@keyframes ldSeam{0%{opacity:1;stroke-dashoffset:1}50%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes ldPartL{to{transform:translate(-62vw,-4vh)}}
+@keyframes ldPartR{to{transform:translate(62vw,4vh)}}
 
 /* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;width:100%;z-index:50;padding:.75rem .75rem 0;transition:transform .5s var(--ease)}
@@ -735,12 +759,12 @@ body{font-size:clamp(1rem,.96rem + .12vw,1.0625rem);line-height:1.6}
 /* labels, tags, counters: mono */
 .eyebrow,.kicker,.stats-title,.stat-label,.price-l,.badge,.lvl,.step-k,.step-t,.incl-l,.incl-i,.t-st,.post-cat,.post-meta,.wk-cat,.wk-n,
 .cs-meta dt,.cs-sn,.faq-n,.tst-count,.sec-num,.c-item small,.copy,.p-card .cat,.p-tip .c,.num,.node b,.scroll-cue,.hint,.foot small,
-.foot-grid h4,.flt,.text-link,.back,.post-go,.price,.photo .cap span,.skill small,.step li,.form-note,.to-top,.avail,.pp,.field label,.field legend,.av,.ld-pct{font-family:var(--font-mono);font-weight:500}
+.foot-grid h4,.flt,.text-link,.back,.post-go,.price,.photo .cap span,.skill small,.step li,.form-note,.to-top,.avail,.pp,.field label,.field legend,.av{font-family:var(--font-mono);font-weight:500}
 .eyebrow,.kicker{font-size:.8125rem;letter-spacing:.14em}
 .stat-label,.price-l,.step-k,.incl-l,.cs-meta dt,.post-meta,.c-item small,.foot-grid h4,.skill small,.photo .cap span,.hint,.scroll-cue,.foot small,.to-top{font-size:.75rem;letter-spacing:.14em}
 .text-link,.back,.post-go{font-size:.8125rem;letter-spacing:.14em}
 .field label,.field legend{font-size:.75rem;letter-spacing:.14em}
-.stat-fig,.loader-count,.cs-results .stat-fig{font-family:var(--font-mono);font-weight:500;letter-spacing:-.05em}
+.stat-fig,.cs-results .stat-fig{font-family:var(--font-mono);font-weight:500;letter-spacing:-.05em}
 .lvl,.badge,.t-st,.wk-cat,.post-cat,.p-card .cat{letter-spacing:.14em}
 .price{font-weight:600}
 /* crimson only on the key word or the hover state */
@@ -750,7 +774,7 @@ body{font-size:clamp(1rem,.96rem + .12vw,1.0625rem);line-height:1.6}
 .qw.em{color:var(--glow)}
 .cs-quote blockquote,.art-body blockquote{font-family:var(--font-display);font-weight:600}
 /* ember: warm highlight, used sparingly */
-.stat-line,.loader-bar{background:linear-gradient(90deg,var(--accent),var(--ember))}
+.stat-line{background:linear-gradient(90deg,var(--accent),var(--ember))}
 @media (max-width:640px){.h1{font-size:clamp(2.6rem,13.3vw,3.25rem)}}
 .h1{white-space:normal;max-width:9ch}
 @media (max-width:640px){.h2,.about-h,.toolkit h3{font-size:clamp(1.5rem,7vw,2.125rem)!important}}

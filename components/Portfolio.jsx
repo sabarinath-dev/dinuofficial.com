@@ -68,7 +68,7 @@ export default function Portfolio() {
               <div className="hero-copy" id="heroCopy">
                 <div className="hero-copy-in">
                   <span className="kicker" data-hero="">{SITE.kicker}</span>
-                  <h1 className="h1" data-hero="">{SITE.name}</h1>
+                  <h1 className="h1" data-hero="">{SITE.name}<span className="sr-only">, {SITE.role1.toLowerCase()} {SITE.role2.toLowerCase()} in {SITE.location}</span></h1>
                   <div className="role" data-hero=""><span>{SITE.role1}</span><b>/</b><span>{SITE.role2}</span></div>
                   <p className="tag" data-hero="">{SITE.tagline}</p>
                   <div className="ctas" data-hero="">
@@ -150,7 +150,7 @@ export default function Portfolio() {
                       <picture>
                         <source type="image/avif" srcSet="/assets/about-640.avif 640w, /assets/about-1000.avif 1000w" sizes="(max-width: 760px) 86vw, 380px" />
                         <img src={SITE.portrait} srcSet="/assets/about-640.webp 640w, /assets/about-1000.webp 1000w" sizes="(max-width: 760px) 86vw, 380px"
-                          width="1000" height="1250" loading="lazy" decoding="async" alt={`${SITE.shortName} working at a desk`} draggable="false" />
+                          width="1000" height="1250" loading="lazy" decoding="async" alt={`${SITE.name.split(" ").map(w => w[0] + w.slice(1).toLowerCase()).join(" ")}, digital marketer in ${SITE.location.split(",")[0]}, working at a desk`} draggable="false" />
                       </picture>
                       <div className="fade" />
                       <div className="glare" id="frameGlare" />
@@ -203,6 +203,10 @@ export default function Portfolio() {
               <h2 className="h2" data-reveal="" style={d(".08s")}>Skills.</h2>
               <div className="bar" data-reveal="" style={d(".16s")} />
             </div>
+            {/* the animated cards are drawn by script; this list carries the same content for search engines and screen readers */}
+            <ul className="sr-only">
+              {SKILLS.map(s => <li key={s.title}><h3>{s.title}</h3><p>{s.sub}, {s.level}. Tools: {s.tools.join(", ")}.</p></li>)}
+            </ul>
             <div className="p-scene" id="sScene"><div className="p-world" id="sWorld" /></div>
             <div className="p-progress"><i id="sProg" /></div>
           </div>

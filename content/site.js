@@ -36,6 +36,19 @@ export const SITE = {
   logo: "/assets/brand-emblem.svg",    // angular emblem, shared by the navigation, footer and ability card
 };
 
+/* ---------- SEO: what search engines and share previews read (see lib/seo.js) ----------
+   Keep the name, phone and city here identical to the Google Business Profile (same spelling). */
+export const SEO = {
+  title: "Dinu Shibu · Digital Marketing Freelancer in Trivandrum, Kerala",   // home page <title>, about 60 characters
+  description: "Dinu Shibu is a digital marketing freelancer in Trivandrum, Kerala, offering SEO, local SEO, social media, content and Google Ads. Free first call.",
+  jobTitle: "Digital Marketing Freelancer",
+  /* the official city name, with the name most people search for */
+  city: "Thiruvananthapuram", cityAlt: "Trivandrum", region: "Kerala", country: "IN", countryName: "India",
+  training: "AIBI Campus",            // where Dinu trained (said in the bio)
+  /* Google Search Console "HTML tag" code (the content="..." part). Or set GOOGLE_SITE_VERIFICATION in the host's environment variables. */
+  googleVerification: "",
+};
+
 /* "At a glance" numbers under the hero. The row is hidden while this list is empty.
    Add only real, checkable numbers, e.g. { value: 3, suffix: "+", label: "Years in digital marketing" }.
    TODO: ask Dinu for 1–3 real figures (years working, clients served, a campaign result). */
@@ -184,7 +197,7 @@ export const FAQS = [
   { q: "How much does it cost?", a: "It depends on what you need. Every project is quoted after a free first call, once I know your goals and which channels make sense. You can share a budget range in the enquiry form." },
   { q: "How soon will I see results?", a: "Paid ads can bring visitors as soon as the campaigns go live. SEO is slower and usually takes a few months to show in rankings. On the first call I'll tell you what to expect in your case." },
   { q: "Do you provide customized digital marketing strategies?", a: "Yes. Instead of a one-size-fits-all approach, I analyze the business, audience, competitors, current digital presence and objectives before developing a suitable strategy." },
-  { q: "Do you work with businesses outside Trivandrum?", a: "Yes. I'm based in Trivandrum and work remotely, so businesses anywhere can work with me over calls, WhatsApp and email." },
+  { q: "Do you work with businesses outside Trivandrum?", a: "Yes. I'm based in Thiruvananthapuram (Trivandrum) and work remotely, so businesses anywhere can work with me over calls, WhatsApp and email." },
   { q: "How do we get started?", a: "Send a message through the form, WhatsApp or email with a little about your business. We'll set up a free first call about your goals, and then I'll suggest a plan." },
 ];
 
@@ -202,8 +215,11 @@ export const BLOG = {
   intro: "Notes on SEO, social media and digital marketing for businesses in Kerala and beyond.",
 };
 
+/* each post: cover = .jpg (share previews); the page also serves <name>-640.webp and <name>-1200.webp if they exist next to it.
+   coverAlt describes the cover picture for search engines and screen readers. updated = date of the last real edit (optional). */
 export const POSTS = [
   { slug: "digital-marketing-trends-to-watch-in-2027", featured: true, cat: "Trends", title: "Digital Marketing Trends to Watch in 2027", date: "2026-11-05", read: "3 min", cover: "/assets/blog/digital-marketing-trends-2027.jpg",
+    coverAlt: "Laptop with a rising digital marketing chart, surrounded by icons for AI, voice search, short-form video, local SEO and the other 2027 trends",
     excerpt: "AI, evolving SEO, voice search, short-form video and more: the ten digital marketing trends businesses should watch in 2027.",
     body: [
       { p: "Digital marketing in 2027 is expected to be more personalized, more automated and more driven by data. These are ten trends worth watching, with what a business can do about each." },
@@ -249,6 +265,7 @@ export const POSTS = [
       { p: "You don't need to act on all ten. Pick the one or two that fit your business goals and your customers, and do those well." },
     ] },
   { slug: "digital-marketing-for-real-estate-businesses-in-kerala", cat: "Industry Guide", title: "Digital Marketing for Real Estate Businesses in Kerala", date: "2026-09-18", read: "8 min", cover: "/assets/blog/real-estate-kerala.jpg",
+    coverAlt: "A property website on a laptop and phone in front of a Kerala backwater, with icons for SEO, Google Ads, social media, content and WhatsApp marketing",
     excerpt: "How builders, agents and property consultants in Kerala can use SEO, local search, social media, Google Ads and WhatsApp to generate quality leads.",
     body: [
       { p: "The real estate industry in Kerala is changing rapidly, and digital marketing has become an essential part of how property businesses attract buyers, generate leads, and build trust. Whether you are a real estate developer, property consultant, builder, or real estate agent, having a strong online presence can help you connect with potential customers across Kerala and beyond." },

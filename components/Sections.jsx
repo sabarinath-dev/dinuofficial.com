@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE, WHY, PROCESS, TESTIMONIALS, FAQS, POSTS, ENQUIRY } from "@/content/site";
 import { d, ArrowUpRight, ArrowRight } from "@/components/Chrome";
+import { coverSet } from "@/lib/seo";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const fmtDate = s => { const [y, m, dd] = s.split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
@@ -161,7 +162,8 @@ export function PostCard({ p, big, i = 0 }) {
   return (
     <a href={`/blog/${p.slug}`} className={"post glass card" + (big ? " big" : "")} data-reveal="" data-tilt="" style={d((i * .08).toFixed(2) + "s")}>
       <span className="spot" />
-      <div className="post-img"><div style={{ backgroundImage: `url('${p.cover}')` }} /><span className="chip post-cat">{p.cat}</span></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <div className="post-img"><div><img src={p.cover} srcSet={coverSet(p.cover) || undefined} sizes={big ? "(max-width: 900px) 92vw, 50vw" : "(max-width: 700px) 92vw, 33vw"} alt={p.coverAlt || ""} width="1400" height="933" loading="lazy" decoding="async" /></div><span className="chip post-cat">{p.cat}</span></div>
       <div className="post-body">
         <div className="post-meta"><span>{fmtDate(p.date)}</span><i /><span>{p.read} read</span></div>
         <h3>{p.title}</h3>

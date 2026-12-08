@@ -5,6 +5,7 @@ import { useState } from "react";
 import { SITE, PROJECTS, CASE_DEFAULTS, POSTS, POST_DEFAULT_BODY, BLOG, FAQS } from "@/content/site";
 import { d, ArrowUpRight, ArrowRight } from "@/components/Chrome";
 import { Split, PostCard, fmtDate, ContactDetails, ContactForm, Faq } from "@/components/Sections";
+import { coverSet } from "@/lib/seo";
 
 const pad = n => String(n).padStart(2, "0");
 
@@ -142,10 +143,11 @@ export function Article({ slug }) {
       <PageHero eyebrow={p.cat} title={p.title} back={{ href: "/blog", label: "All articles" }}>
         <div className="art-meta" data-hero="">
           <span className="av">{SITE.shortName[0]}</span>
-          <span><b>{SITE.name}</b><small>{fmtDate(p.date)} · {p.read} read</small></span>
+          <span><a href="/#about" rel="author"><b>{SITE.name}</b></a><small><time dateTime={p.date}>{fmtDate(p.date)}</time> · {p.read} read</small></span>
         </div>
       </PageHero>
-      <div className="cs-cover" data-reveal=""><div className="cs-cover-in glass"><div className="cs-img" data-parallax=".1" style={{ backgroundImage: `url('${p.cover}')` }} /></div></div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <div className="cs-cover" data-reveal=""><div className="cs-cover-in glass"><div className="cs-img" data-parallax=".1"><img src={p.cover} srcSet={coverSet(p.cover) || undefined} sizes="(max-width: 1280px) 92vw, 1200px" alt={p.coverAlt || ""} width="1400" height="933" fetchPriority="high" decoding="async" /></div></div></div>
       <div className="art-body" id="artBody">
         <p className="art-lead" data-reveal="">{p.excerpt}</p>
         {body.map((b, i) =>

@@ -75,16 +75,17 @@ export function Footer({ home }) {
           <p className={"avail" + (SITE.availability.open ? "" : " off")}><i />{SITE.availability.label}</p>
         </div>
         <div>
-          <h4>Pages</h4>
+          <h2>Pages</h2>
           <a href={home ? "#hero" : "/"}>Home</a>{SHOW_WORK && <a href="/work">Work</a>}<a href="/blog">Insights</a><a href="/contact">Contact</a>
         </div>
         <div>
-          <h4>On this site</h4>
+          <h2>On this site</h2>
           <a href={h("about")}>About</a><a href={h("services")}>Services</a><a href={h("process")}>Process</a><a href={h("faq")}>FAQ</a>
         </div>
         <div>
-          <h4>Elsewhere</h4>
+          <h2>Elsewhere</h2>
           <a href={"mailto:" + SITE.email}>{SITE.email}</a>
+          <a href={"tel:" + SITE.phoneTel}>{SITE.phoneDisplay}</a>
           {SITE.socials.map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
           <span className="foot-loc">{SITE.location}</span>
         </div>

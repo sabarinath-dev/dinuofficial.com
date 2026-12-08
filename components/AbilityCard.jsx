@@ -3,6 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { SITE, ABILITY, SKILLS } from "@/content/site";
 
 const CARD_SRC = "/ability-card/index.html";   // the 3-D card (public/ability-card), shown in a frame
+/* the 3-D card's files, fetched ahead of time so the card opens without waiting on the network */
+const CARD_FILES = ["/ability-card/card.js", "/ability-card/vendor/three/build/three.module.min.js", "/ability-card/vendor/three/build/three.core.min.js",
+  "/ability-card/vendor/three/examples/jsm/postprocessing/EffectComposer.js", "/ability-card/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+  "/ability-card/vendor/three/examples/jsm/postprocessing/ShaderPass.js", "/ability-card/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+  "/ability-card/vendor/three/examples/jsm/postprocessing/Pass.js", "/ability-card/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+  "/ability-card/vendor/three/examples/jsm/shaders/CopyShader.js", "/ability-card/fonts/syne.woff2", "/ability-card/fonts/geist.woff2", "/ability-card/fonts/jbmono.woff2"];
+let warmed = false;
+export function warmAbility() {
+  if (warmed || typeof window === "undefined") return; warmed = true;
+  [...CARD_FILES, SITE.cardFront, SITE.cardBack].filter(Boolean).forEach(u => { try { fetch(u, { priority: "low" }).catch(() => {}); } catch (e) {} });
+}
 const hasWebGL = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } };
 /* what the 3-D card prints: everything comes from content/site.js */
 const cardData = () => ({
@@ -18,7 +29,7 @@ export function openAbility() {
 
 export function AbilityButton({ className = "", children = "My ability card" }) {
   return (
-    <button type="button" className={"ab-open " + className} onClick={openAbility}>
+    <button type="button" className={"ab-open " + className} onClick={openAbility} onPointerDown={warmAbility} onFocus={warmAbility}>
       <span className="ab-open-ic" aria-hidden="true"><i /><i /></span>{children}
     </button>
   );
@@ -36,6 +47,14 @@ export default function AbilityCard() {
   const card = useRef(null);
   const overall = Math.round(ABILITY.stats.reduce((a, s) => a + s.v, 0) / ABILITY.stats.length);
 
+  // warm the 3-D card's files once the page has settled, unless the visitor is saving data
+  useEffect(() => {
+    const c = navigator.connection || {};
+    if (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "")) return;
+    const id = setTimeout(() => (window.requestIdleCallback || (f => f()))(warmAbility), 3500);
+    return () => clearTimeout(id);
+  }, []);
+
   // open via window event
   useEffect(() => {
     const on = () => { setFlip(false); setPct(0); setUp(false); setMode(hasWebGL() ? "3d" : "lite"); openedAt.current = performance.now(); setPhase("loading"); };
@@ -46,25 +65,29 @@ export default function AbilityCard() {
   // the 3-D card talks to this page: it asks for its content, reports progress, says when it is ready, asks to close
   useEffect(() => {
     if (phase === "closed" || mode !== "3d") return;
-    const fail = setTimeout(() => { if (!frameRef.current || !frameRef.current.dataset.up) setMode("lite"); }, 30000);
+    /* if the 3-D card stalls (no word from it for a while) or takes too long overall, show the CSS card instead */
+    const toLite = () => { if (!frameRef.current || !frameRef.current.dataset.up) setMode("lite"); };
+    let stall = setTimeout(toLite, 7000);
+    const fail = setTimeout(toLite, 15000);
     const onMsg = e => {
       const f = frameRef.current, m = e.data || {};
       if (!f || e.source !== f.contentWindow || e.origin !== location.origin || !m.holo) return;
+      clearTimeout(stall); stall = setTimeout(toLite, 7000);
       if (m.holo === "hello") f.contentWindow.postMessage({ holo: "data", card: cardData() }, location.origin);
       else if (m.holo === "progress") setPct(p => Math.max(p, Math.round((m.p || 0) * 100)));
       else if (m.holo === "ready") {
-        setPct(100); clearTimeout(fail);
+        setPct(100); clearTimeout(fail); clearTimeout(stall);
         setTimeout(() => {                                    // the loader line finishes, then the card takes over
           f.dataset.up = "1"; setUp(true); setPhase("open");
           f.contentWindow.postMessage({ holo: "go" }, location.origin);
           f.focus();
-        }, Math.max(350, 900 - (performance.now() - openedAt.current)));
+        }, Math.max(200, 700 - (performance.now() - openedAt.current)));
       }
       else if (m.holo === "close") close();
       else if (m.holo === "fail") setMode("lite");
     };
     window.addEventListener("message", onMsg);
-    return () => { window.removeEventListener("message", onMsg); clearTimeout(fail); };
+    return () => { window.removeEventListener("message", onMsg); clearTimeout(fail); clearTimeout(stall); };
   }, [phase === "closed", mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // loader counter (CSS card only)

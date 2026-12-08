@@ -13,7 +13,6 @@
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
@@ -22,6 +21,12 @@ const inFrame = window.parent !== window;
 const post = m => { if (inFrame) window.parent.postMessage({ holo: m.holo, ...m }, location.origin); };
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const breathe = () => sleep(0);                          // let the page paint its loader between the heavy steps
+/* phones and small tablets get a lighter card: no bloom pass, textures painted at 3/4 size,
+   a lower pixel ratio. It looks the same at phone size and opens several times faster. */
+const LITE = /[?&]lite=1/.test(location.search) || (!/[?&]lite=0/.test(location.search) &&
+  (matchMedia("(pointer:coarse)").matches || Math.min(screen.width, screen.height) < 700 || (navigator.hardwareConcurrency || 8) <= 4));
+const PS = LITE ? .75 : 1;                               // paint scale for the card-face canvases
 
 const CARD_W = 6.3, CARD_H = 8.8, TH = 0.075;          // world units (63 x 88 mm card)
 const TW = 1260, TH_PX = 1760;                          // texture size, 200 px per unit
@@ -65,7 +70,11 @@ progress(.22);
       color = what you see; mask: R = gilding, G = foil, B = line work ("wire")
    --------------------------------------------------------------------- */
 function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
-function mkCanvas(w = TW, h = TH_PX) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+function mkCanvas(w = TW, h = TH_PX) {
+  const c = document.createElement("canvas"); c.width = Math.round(w * PS); c.height = Math.round(h * PS);
+  if (PS !== 1) c.getContext("2d").scale(PS, PS);      // callers keep drawing in full-size coordinates
+  return c;
+}
 
 /* one painter, three passes. kinds: body, panel, gild, foil, gildfoil, ink, soft, dim, ember, red */
 function painter(ctx, mode) {
@@ -223,7 +232,7 @@ function paintBack(mode) {
     else { // logo silhouette as foil (mask) or outline (wire)
       const t = mkCanvas(TW, TH_PX), tc = t.getContext("2d"); tc.drawImage(logo, cx - w / 2, cy - h / 2, w, h);
       tc.globalCompositeOperation = "source-in"; tc.fillStyle = mode === "mask" ? "#ffff00" : "#ffffff"; tc.fillRect(0, 0, TW, TH_PX);
-      ctx.drawImage(t, 0, 0);
+      ctx.drawImage(t, 0, 0, TW, TH_PX);
     }
   }
   p.text(data.name.toUpperCase(), cx, 1430, "800 92px Syne", "gildfoil", "center", 3);
@@ -247,13 +256,13 @@ function backFigure(ctx, mode, cx) {
     g.addColorStop(0, "rgba(225,29,46,.42)"); g.addColorStop(.55, "rgba(225,29,46,.12)"); g.addColorStop(1, "rgba(225,29,46,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, y + h * .42, 560, 0, Math.PI * 2); ctx.fill();
   } else { tc.globalCompositeOperation = "source-in"; tc.fillStyle = "#000"; tc.fillRect(0, 0, TW, TH_PX); }
-  ctx.drawImage(t, 0, 0);
+  ctx.drawImage(t, 0, 0, TW, TH_PX);
 }
 
 /* merge the mask and wire passes into one RGB texture */
 function buildMask(paint) {
   const m = paint("mask"), w = paint("wire");
-  const mc = m.getContext("2d"), md = mc.getImageData(0, 0, TW, TH_PX), wd = w.getContext("2d").getImageData(0, 0, TW, TH_PX).data, d = md.data;
+  const W = m.width, H = m.height, mc = m.getContext("2d"), md = mc.getImageData(0, 0, W, H), wd = w.getContext("2d").getImageData(0, 0, W, H).data, d = md.data;
   for (let i = 0; i < d.length; i += 4) { d[i + 2] = wd[i]; d[i + 3] = 255; }
   mc.putImageData(md, 0, 0); return m;
 }
@@ -286,11 +295,13 @@ function paintWindowBg() {
   return cv;
 }
 
-const frontCol = paintFront("color"), frontMask = buildMask(paintFront);
-progress(.36);
-const backCol = paintBack("color"), backMask = buildMask(paintBack);
+const frontCol = paintFront("color"); await breathe();
+const frontMask = buildMask(paintFront);
+progress(.36); await breathe();
+const backCol = paintBack("color"); await breathe();
+const backMask = buildMask(paintBack);
 const winBg = paintWindowBg();
-progress(.5);
+progress(.5); await breathe();
 
 /* ---------------------------------------------------------------------
    3. renderer, scene, camera
@@ -299,7 +310,8 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, powerPreference: "high-performance" });
 } catch (e) { post({ holo: "fail" }); throw e; }
-const DPR = Math.min(devicePixelRatio || 1, 1.75);
+renderer.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); post({ holo: "fail" }); });
+const DPR = Math.min(devicePixelRatio || 1, LITE ? 1.5 : 1.75);
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -607,8 +619,10 @@ progress(.66);
 const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: true, stencilBuffer: true });
 const composer = new EffectComposer(renderer, rt);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), .42, .4, 1.1);
-composer.addPass(bloom);
+let bloom = null;                                       // the glow pass is skipped on the light (phone) path
+if (!LITE) {
+  try { const { UnrealBloomPass } = await import("three/addons/postprocessing/UnrealBloomPass.js"); bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), .42, .4, 1.1); composer.addPass(bloom); } catch (e) {}
+}
 const finish = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uIntro: { value: 0 }, uTime: { value: 0 }, uAspect: { value: 1 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -630,7 +644,7 @@ const state = {
 };
 function layout() {
   const w = innerWidth, h = innerHeight, asp = w / h;
-  renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w / 2, h / 2);
+  renderer.setSize(w, h); composer.setSize(w, h); if (bloom) bloom.setSize(w / 2, h / 2);
   camera.aspect = asp;
   const fov = 24, t = Math.tan(THREE.MathUtils.degToRad(fov / 2));
   const fillH = asp < .8 ? .6 : .66, fillW = .8;
@@ -760,8 +774,9 @@ function step(dt) {
 }
 
 /* ---------- warm up, tell the page we're ready, then play when asked ---------- */
-renderer.compile(scene, camera);
-progress(.82);
+progress(.7);
+try { await renderer.compileAsync(scene, camera); } catch (e) { renderer.compile(scene, camera); }   // shaders compile off the main thread where the browser can
+progress(.82); await breathe();
 step(0); composer.render();
 progress(1);
 post({ holo: "ready" });

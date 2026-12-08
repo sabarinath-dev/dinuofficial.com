@@ -5,8 +5,8 @@ node_modules
 
 # Next.js build output
 .next
-out
-build
+/out
+/build
 next-env.d.ts
 *.tsbuildinfo
 

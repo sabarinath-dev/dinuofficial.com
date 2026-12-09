@@ -1,7 +1,7 @@
 "use client";
 /* Shared page chrome: background, cursor canvas, nav, footer, toast, and the
    PageShell wrapper that every sub-page (work, blog, contact) renders inside. */
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SITE, SHOW_WORK } from "@/content/site";
 import { initMotion } from "@/lib/motion";
@@ -41,12 +41,22 @@ export function Nav({ home }) {
   const path = usePathname() || "/";
   const h = id => (home ? "#" : "/#") + id;
   const page = p => (path.startsWith(p) ? "active" : undefined);
+  const [open, setOpen] = useState(false);
+  /* close the phone menu on Escape, on a tap outside it, and when the screen grows to the desktop layout */
+  useEffect(() => {
+    if (!open) return;
+    const key = e => { if (e.key === "Escape") setOpen(false); };
+    const out = e => { if (!e.target.closest("#nav")) setOpen(false); };
+    const mq = matchMedia("(min-width:768px)"), wide = () => mq.matches && setOpen(false);
+    addEventListener("keydown", key); addEventListener("pointerdown", out); mq.addEventListener("change", wide);
+    return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", out); mq.removeEventListener("change", wide); };
+  }, [open]);
   return (
-    <nav id="nav">
+    <nav id="nav" data-open={open ? "" : undefined}>
       <a href="#main" className="skip">Skip to content</a>
       <div className="nav-in glass">
         <Logo home={home} />
-        <div className="links">
+        <div className="links" id="nav-links" onClick={e => e.target.closest("a") && setOpen(false)}>
           {SHOW_WORK && <a href={home ? "#projects" : "/work"} className={page("/work")}>Work<i /></a>}
           <a href={h("about")}>About<i /></a>
           <a href={h("services")}>Services<i /></a>
@@ -54,7 +64,10 @@ export function Nav({ home }) {
           <a href="/blog" className={page("/blog")}>Insights<i /></a>
           <a href="/contact" className={page("/contact")}>Contact<i /></a>
         </div>
-        <a href="/contact" className="talk btn-red">Let&apos;s talk</a>
+        <div className="nav-r">
+          <a href="/contact" className="talk btn-red">Let&apos;s talk</a>
+          <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-links" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(o => !o)}><span /></button>
+        </div>
       </div>
     </nav>
   );

@@ -1,0 +1,5 @@
+/* the block editor shows posts in the site's dark style */
+body{background:#08080A;color:#C9C5C0;font-family:"Geist",ui-sans-serif,system-ui,sans-serif;line-height:1.7}
+h1,h2,h3,h4{font-family:"Syne",ui-sans-serif,system-ui,sans-serif;color:#F4F1EE}
+a{color:#FF8F87}
+blockquote{border-left:3px solid #E11D2E;padding-left:1rem;color:#F4F1EE}

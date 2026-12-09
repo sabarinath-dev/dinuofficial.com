@@ -1,0 +1,16 @@
+/*
+Theme Name: Dinu Portfolio
+Theme URI: https://dinuofficial.com
+Author: Dinu Shibu
+Description: The dinuofficial.com portfolio (dark glass, crimson accent, 3-D hero shards, skills rail and ability card) as a WordPress theme. Every text, image, colour, font, motion setting and home-page section is editable in wp-admin: Appearance > Customize for design and motion, "Dinu Site" for content and SEO, and the Services / Skills / Tools / Testimonials / FAQ / Process / Why / Projects lists. Blog posts are normal WordPress posts. Works with or without Yoast SEO or Rank Math.
+Version: 1.0.0
+Requires at least: 6.3
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: dinu
+Tags: portfolio, dark, one-column, custom-colors, custom-menu, featured-images, theme-options, blog
+*/
+
+/* The site's styles are in assets/css/main.css (a copy of app/globals.css from the Next.js site)
+   and assets/css/wp.css (WordPress-only additions). Colours and fonts are set in the Customizer. */

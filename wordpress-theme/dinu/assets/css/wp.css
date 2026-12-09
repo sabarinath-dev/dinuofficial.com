@@ -1,0 +1,37 @@
+/* =====================================================================
+   WordPress-only additions to main.css (main.css is the Next.js site's app/globals.css, unchanged)
+   ===================================================================== */
+/* the admin bar sits above the fixed navigation when logged in */
+body.admin-bar nav#nav{top:32px}
+@media (max-width:782px){body.admin-bar nav#nav{top:46px}}
+html{margin-top:0!important}
+body.admin-bar{padding-top:0}
+#wpadminbar{position:fixed}
+
+/* menus from Appearance > Menus render as plain links, like the built-in ones */
+.links ul,.foot-grid ul{display:contents;list-style:none}
+.links li,.foot-grid li{display:contents}
+
+/* article bodies written in the block editor: match the Next.js article styles */
+.art-body>*{max-width:100%}
+.art-body h3{font-family:var(--font-display);color:var(--ink);font-size:1.25rem;margin:2rem 0 .75rem;font-weight:700}
+.art-body ol{padding-left:1.25rem;margin:0 0 1.25rem;color:var(--soft)}
+.art-body ol li{margin:.35rem 0}
+.art-body a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(var(--tint-rgb),.5);text-underline-offset:3px}
+.art-body a:hover{color:var(--accent-hot)}
+.art-body figure{margin:2rem 0}
+.art-body img{border-radius:1rem;height:auto}
+.art-body figcaption{font:500 .75rem/1.5 var(--font-mono);letter-spacing:.08em;color:var(--dim);margin-top:.6rem;text-align:center}
+.art-body .wp-block-image,.art-body .wp-block-embed{margin:2rem 0}
+.art-body table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9375rem}
+.art-body th,.art-body td{border:1px solid rgba(255,255,255,.12);padding:.6rem .8rem;text-align:left}
+.art-body pre,.art-body code{font-family:var(--font-mono);font-size:.875em}
+.art-body pre{background:rgba(var(--panel-rgb),.7);border:1px solid rgba(255,255,255,.1);border-radius:.75rem;padding:1rem;overflow:auto}
+.art-body .wp-block-separator{border:0;border-top:1px solid rgba(255,255,255,.12);margin:2.5rem 0}
+.art-body .alignwide,.art-body .alignfull{margin-left:0;margin-right:0}
+
+/* plain pages (privacy policy etc.) use the article layout */
+.pg-plain .art-body{padding-top:0}
+
+/* 404 */
+.nf{min-height:70vh;display:flex;flex-direction:column;justify-content:center}

@@ -1,0 +1,6 @@
+/* Bundled fonts (the same files the 3-D ability card uses). main.css reads them through
+   --font-syne / --font-geist / --font-jbmono; the Customizer can point these at Google Fonts instead. */
+@font-face{font-family:"Syne";src:url(../fonts/syne.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jbmono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+:root{--font-syne:"Syne";--font-geist:"Geist";--font-jbmono:"JetBrains Mono"}

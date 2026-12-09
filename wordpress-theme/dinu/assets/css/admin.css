@@ -1,0 +1,5 @@
+.dinu-wrap .dinu-intro{max-width:52rem;font-size:14px;color:#50575e;margin:1rem 0 0}
+.dinu-wrap .dinu-h,.dinu-box+.dinu-h{margin-top:2rem;padding-top:1rem;border-top:1px solid #dcdcde}
+.dinu-image-preview{display:block;max-width:220px;max-height:120px;margin:0 0 .5rem;background:#1d2327;padding:6px;border-radius:4px}
+.dinu-image-preview[hidden]{display:none}
+.dinu-box th{width:200px}

@@ -766,6 +766,8 @@ body{font-size:clamp(1rem,.96rem + .12vw,1.0625rem);line-height:1.6}
 .h1{font-weight:800;font-size:clamp(3.25rem,7.6vw,7.5rem);letter-spacing:-.02em;line-height:.95}
 .h2,.about-h,.toolkit h3{font-weight:800;font-size:clamp(2.125rem,3.2vw + 1rem,3.5rem)!important;letter-spacing:-.02em;line-height:1}
 .pg-h{font-weight:800;font-size:clamp(2.75rem,6.6vw,6.5rem);letter-spacing:-.025em;line-height:.95}
+/* phones: long words ("Marketing") were wider than the screen at the 2.75rem minimum and got cut off */
+@media (max-width:540px){.pg-h{font-size:clamp(1.6rem,8.2vw,2.75rem)}}
 .foot-big,.next-t{font-weight:800;letter-spacing:-.03em}
 .logo{font-weight:800;letter-spacing:-.01em}
 .svc h3,.skill h3,.why h3,.step h3,.post h3,.wk h3,.cs-steps h3{font-weight:700;font-size:clamp(1.25rem,.9rem + .7vw,1.5rem);line-height:1.2;letter-spacing:-.01em}

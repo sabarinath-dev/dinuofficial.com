@@ -8,7 +8,7 @@ the_post();
 ?>
 <main class="page pg-plain" id="main">
 	<article class="art">
-		<?php dinu_page_hero( get_bloginfo( 'name' ), get_the_title(), has_excerpt() ? get_the_excerpt() : '' ); ?>
+		<?php dinu_page_hero( get_bloginfo( 'name' ), dinu_title(), has_excerpt() ? get_the_excerpt() : '' ); ?>
 		<div class="art-body" id="artBody"><?php the_content(); ?></div>
 	</article>
 </main>

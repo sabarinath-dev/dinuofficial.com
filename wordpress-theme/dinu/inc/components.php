@@ -19,7 +19,7 @@ function dinu_post_card( $post, $big = false, $i = 0, $delay = null ) {
 		<div class="post-img"><div><?php echo $img; // phpcs:ignore -- core output ?></div><span class="chip post-cat"><?php echo esc_html( dinu_post_cat( $post ) ); ?></span></div>
 		<div class="post-body">
 			<div class="post-meta"><span><?php echo esc_html( dinu_date( get_post_time( 'U', false, $post ) ) ); ?></span><i></i><span><?php echo esc_html( dinu_read_time( $post ) . ' ' . dinu_opt( 'read_suffix' ) ); ?></span></div>
-			<h3><?php echo esc_html( get_the_title( $post ) ); ?></h3>
+			<h3><?php echo esc_html( dinu_title( $post ) ); ?></h3>
 			<p><?php echo esc_html( get_the_excerpt( $post ) ); ?></p>
 			<span class="post-go"><?php echo esc_html( dinu_opt( 'read_more' ) ); ?> <?php echo dinu_arrow_up_right( 14 ); // phpcs:ignore ?></span>
 		</div>

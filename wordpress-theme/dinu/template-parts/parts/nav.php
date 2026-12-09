@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 	<a href="#main" class="skip"><?php esc_html_e( 'Skip to content', 'dinu' ); ?></a>
 	<div class="nav-in glass">
 		<?php get_template_part( 'template-parts/parts/logo' ); ?>
-		<div class="links">
+		<div class="links" id="nav-links">
 			<?php
 			if ( has_nav_menu( 'primary' ) ) {
 				wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'items_wrap' => '<ul>%3$s</ul>', 'link_after' => '<i></i>', 'depth' => 1, 'fallback_cb' => false ) );
@@ -23,6 +23,9 @@ defined( 'ABSPATH' ) || exit;
 			}
 			?>
 		</div>
-		<a href="<?php echo esc_url( dinu_contact_url() ); ?>" class="talk btn-red"><?php echo esc_html( dinu_opt( 'nav_cta' ) ); ?></a>
+		<div class="nav-r">
+			<a href="<?php echo esc_url( dinu_contact_url() ); ?>" class="talk btn-red"><?php echo esc_html( dinu_opt( 'nav_cta' ) ); ?></a>
+			<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="<?php esc_attr_e( 'Open menu', 'dinu' ); ?>" data-close="<?php esc_attr_e( 'Close menu', 'dinu' ); ?>"><span></span></button>
+		</div>
 	</div>
 </nav>

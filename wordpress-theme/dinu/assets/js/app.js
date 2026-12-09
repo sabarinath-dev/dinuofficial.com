@@ -3,7 +3,7 @@
    (components/Sections.jsx, Pages.jsx, AbilityCard.jsx), in plain JS:
    1 testimonials carousel   4 contact form + copy email   7 article reveal
    2 FAQ accordion           5 ability card (3-D + flat)   8 start motion
-   3 blog category filter    6 back to top
+   3 blog category filter    6 back to top             9 phone menu
    Markup comes from the theme templates; content from window.DINU.
    ===================================================================== */
 (function () {
@@ -318,5 +318,23 @@
   /* ---------- 8. start ---------- */
   articleReveal();
   testimonials(); faq(); blogFilter(); contactForm(); abilityCard(); toTop();
+  /* ---------- 9. phone menu: the button opens the links as a panel under the bar ---------- */
+  (function navMenu() {
+    const nav = $("#nav"), btn = nav && $(".nav-toggle", nav), links = $("#nav-links");
+    if (!btn || !links) return;
+    const openLabel = btn.getAttribute("aria-label"), closeLabel = btn.dataset.close || openLabel;
+    const mq = matchMedia("(min-width:768px)");
+    const set = open => {
+      nav.toggleAttribute("data-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? closeLabel : openLabel);
+    };
+    btn.addEventListener("click", () => set(!nav.hasAttribute("data-open")));
+    links.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && nav.hasAttribute("data-open")) set(false); });
+    addEventListener("pointerdown", e => { if (nav.hasAttribute("data-open") && !e.target.closest("#nav")) set(false); });
+    mq.addEventListener("change", () => { if (mq.matches) set(false); });
+  })();
+
   if (window.dinuInitMotion) window.dinuInitMotion();
 })();

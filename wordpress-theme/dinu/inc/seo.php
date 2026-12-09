@@ -43,7 +43,7 @@ function dinu_seo_box( $post ) {
 	$t = get_post_meta( $post->ID, '_dinu_seo_title', true );
 	$d = get_post_meta( $post->ID, '_dinu_seo_desc', true );
 	$n = get_post_meta( $post->ID, '_dinu_seo_noindex', true );
-	echo '<p><label for="dinu_seo_title"><b>' . esc_html__( 'Title in search results', 'dinu' ) . '</b></label><input class="widefat" id="dinu_seo_title" name="dinu_seo_title" value="' . esc_attr( $t ) . '" placeholder="' . esc_attr( get_the_title( $post ) ) . '"><span class="description">' . esc_html__( 'Empty = the post title. The site name is added after it. About 60 characters.', 'dinu' ) . '</span></p>';
+	echo '<p><label for="dinu_seo_title"><b>' . esc_html__( 'Title in search results', 'dinu' ) . '</b></label><input class="widefat" id="dinu_seo_title" name="dinu_seo_title" value="' . esc_attr( $t ) . '" placeholder="' . esc_attr( dinu_title( $post ) ) . '"><span class="description">' . esc_html__( 'Empty = the post title. The site name is added after it. About 60 characters.', 'dinu' ) . '</span></p>';
 	echo '<p><label for="dinu_seo_desc"><b>' . esc_html__( 'Description in search results', 'dinu' ) . '</b></label><textarea class="widefat" rows="2" id="dinu_seo_desc" name="dinu_seo_desc" placeholder="' . esc_attr( wp_strip_all_tags( get_the_excerpt( $post ) ) ) . '">' . esc_textarea( $d ) . '</textarea><span class="description">' . esc_html__( 'Empty = the excerpt. About 155 characters.', 'dinu' ) . '</span></p>';
 	echo '<p><label><input type="checkbox" name="dinu_seo_noindex" value="1" ' . checked( (bool) $n, true, false ) . '> ' . esc_html__( 'Keep this out of search engines (noindex)', 'dinu' ) . '</label></p>';
 }
@@ -312,7 +312,7 @@ function dinu_schema_graph( $level ) {
 	if ( is_home() ) {
 		$posts = array();
 		foreach ( $GLOBALS['wp_query']->posts as $p ) {
-			$posts[] = array( '@type' => 'BlogPosting', 'headline' => get_the_title( $p ), 'url' => get_permalink( $p ), 'datePublished' => get_the_date( 'Y-m-d', $p ) );
+			$posts[] = array( '@type' => 'BlogPosting', 'headline' => dinu_title( $p ), 'url' => get_permalink( $p ), 'datePublished' => get_the_date( 'Y-m-d', $p ) );
 		}
 		$g[] = array( '@type' => 'Blog', '@id' => dinu_blog_url() . '#blog', 'url' => dinu_blog_url(), 'name' => $name . ' · ' . $blog_name, 'inLanguage' => $lang, 'publisher' => array( '@id' => $id['person'] ), 'blogPost' => $posts );
 		$g[] = $crumb( array( array( 'Home', $home ), array( $blog_name, dinu_blog_url() ) ) );
@@ -321,19 +321,19 @@ function dinu_schema_graph( $level ) {
 		$url   = get_permalink( $p );
 		$thumb = get_the_post_thumbnail_url( $p, 'full' );
 		$g[]   = array_filter( array(
-			'@type' => 'BlogPosting', '@id' => $url . '#article', 'mainEntityOfPage' => $url, 'url' => $url, 'headline' => get_the_title( $p ),
+			'@type' => 'BlogPosting', '@id' => $url . '#article', 'mainEntityOfPage' => $url, 'url' => $url, 'headline' => dinu_title( $p ),
 			'description' => wp_strip_all_tags( get_the_excerpt( $p ) ), 'image' => $thumb ? array( $thumb ) : null,
 			'datePublished' => get_the_date( 'c', $p ), 'dateModified' => get_the_modified_date( 'c', $p ), 'inLanguage' => $lang,
 			'articleSection' => dinu_post_cat( $p ), 'wordCount' => str_word_count( wp_strip_all_tags( $p->post_content ) ),
 			'author' => array( '@id' => $id['person'], '@type' => 'Person', 'name' => $name, 'url' => $home ), 'publisher' => array( '@id' => $id['person'] ), 'isPartOf' => array( '@id' => $id['website'] ),
 		) );
-		$g[] = $crumb( array( array( 'Home', $home ), array( $blog_name, dinu_blog_url() ), array( get_the_title( $p ), $url ) ) );
+		$g[] = $crumb( array( array( 'Home', $home ), array( $blog_name, dinu_blog_url() ), array( dinu_title( $p ), $url ) ) );
 	} elseif ( dinu_is_contact_page() ) {
 		$url = get_permalink();
 		$g[] = array( '@type' => 'ContactPage', '@id' => $url . '#page', 'url' => $url, 'name' => 'Contact ' . $name, 'about' => array( '@id' => $id['business'] ) );
-		$g[] = $crumb( array( array( 'Home', $home ), array( get_the_title(), $url ) ) );
+		$g[] = $crumb( array( array( 'Home', $home ), array( dinu_title(), $url ) ) );
 	} elseif ( is_page() && ! is_front_page() ) {
-		$g[] = $crumb( array( array( 'Home', $home ), array( get_the_title(), get_permalink() ) ) );
+		$g[] = $crumb( array( array( 'Home', $home ), array( dinu_title(), get_permalink() ) ) );
 	}
 	return $g;
 }

@@ -59,6 +59,8 @@ add_action( 'pre_get_posts', function ( $q ) {
 
 /* "loading" lets the intro play before the page can scroll (removed by assets/js/motion.js) */
 add_filter( 'body_class', function ( $c ) {
+	/* WordPress's own "page", "post" and "tag" classes clash with the site's .page/.post/.tag styles */
+	$c   = array_values( array_diff( $c, array( 'page', 'post', 'tag' ) ) );
 	$c[] = 'loading';
 	return $c;
 } );

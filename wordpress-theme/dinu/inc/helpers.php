@@ -38,6 +38,10 @@ function dinu_txt( $key ) {
 }
 
 /* "DINU SHIBU" -> "Dinu Shibu" */
+/* a post title as plain text (get_the_title() returns HTML entities such as &#038;); escape it on output */
+function dinu_title( $p = null ) {
+	return html_entity_decode( wp_strip_all_tags( get_the_title( $p ) ), ENT_QUOTES, 'UTF-8' );
+}
 function dinu_name_cased() {
 	return implode( ' ', array_map( function ( $w ) { return mb_strtoupper( mb_substr( $w, 0, 1 ) ) . mb_strtolower( mb_substr( $w, 1 ) ); }, preg_split( '/\s+/', trim( dinu_opt( 'name' ) ) ) ) );
 }
@@ -137,7 +141,7 @@ function dinu_items( $type ) {
 	$items = array();
 	if ( $posts ) {
 		foreach ( $posts as $p ) {
-			$it = array( 'id' => $p->ID, 'title' => get_the_title( $p ), 'slug' => $p->post_name, 'url' => get_permalink( $p ) );
+			$it = array( 'id' => $p->ID, 'title' => dinu_title( $p ), 'slug' => $p->post_name, 'url' => get_permalink( $p ) );
 			foreach ( $def['fields'] as $f ) {
 				$v = get_post_meta( $p->ID, '_dinu_' . $f['key'], true );
 				$it[ $f['key'] ] = in_array( $f['type'], array( 'lines', 'rows' ), true ) ? dinu_list( $v ) : $v;

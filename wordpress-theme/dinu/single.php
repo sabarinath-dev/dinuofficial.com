@@ -16,7 +16,7 @@ $dinu_rel = array_slice( $dinu_rel, 0, 3 );
 <main class="page" id="main">
 	<article class="art">
 		<div class="read-bar"><i id="readBar"></i></div>
-		<?php dinu_page_hero( $dinu_cat, get_the_title(), '', array( dinu_blog_url(), dinu_opt( 'back_label' ) ), $dinu_meta ); ?>
+		<?php dinu_page_hero( $dinu_cat, dinu_title(), '', array( dinu_blog_url(), dinu_opt( 'back_label' ) ), $dinu_meta ); ?>
 		<?php if ( $dinu_thumb ) : ?>
 			<div class="cs-cover" data-reveal=""><div class="cs-cover-in glass"><div class="cs-img" data-parallax=".1"><?php echo wp_get_attachment_image( $dinu_thumb, 'full', false, array( 'sizes' => '(max-width: 1280px) 92vw, 1200px', 'fetchpriority' => 'high', 'loading' => 'eager', 'decoding' => 'async' ) ); ?></div></div></div>
 		<?php endif; ?>

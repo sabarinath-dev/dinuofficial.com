@@ -279,7 +279,16 @@ function dinu_is_current( $href ) {
 
 /* menus from Appearance > Menus get the same "active" class as the built-in links */
 add_filter( 'nav_menu_link_attributes', function ( $atts, $item ) {
-	if ( ! empty( $item->current ) || ! empty( $item->current_item_ancestor ) || ! empty( $item->current_item_parent ) ) {
+	/* a menu link to a page called About / Services / Process / FAQ ... (e.g. left over from an older site)
+	   jumps to that section of the home page instead, as long as the section is shown */
+	if ( 'post_type' === $item->type && 'page' === $item->object ) {
+		$slug = get_post_field( 'post_name', (int) $item->object_id );
+		if ( $slug && 'contact' !== $slug && in_array( $slug, dinu_sections(), true ) ) {
+			$atts['href'] = dinu_link( '#' . $slug );
+			$item->current = false;
+		}
+	}
+	if ( ! empty( $item->current )|| ! empty( $item->current_item_ancestor ) || ! empty( $item->current_item_parent ) ) {
 		$atts['class'] = trim( ( isset( $atts['class'] ) ? $atts['class'] : '' ) . ' active' );
 	}
 	return $atts;

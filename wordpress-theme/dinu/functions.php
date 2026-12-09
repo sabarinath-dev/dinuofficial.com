@@ -43,9 +43,9 @@ add_action( 'after_setup_theme', function () {
 	add_editor_style( 'assets/css/editor.css' );
 	add_image_size( 'dinu-cover', 1400, 933, true );
 	register_nav_menus( array(
-		'primary'      => __( 'Main navigation', 'dinu' ),
-		'footer_pages' => __( 'Footer: Pages column', 'dinu' ),
-		'footer_site'  => __( 'Footer: On this site column', 'dinu' ),
+		'dinu_main'         => __( 'Dinu: main navigation', 'dinu' ),
+		'dinu_footer_pages' => __( 'Dinu: footer Pages column', 'dinu' ),
+		'dinu_footer_site'  => __( 'Dinu: footer On this site column', 'dinu' ),
 	) );
 } );
 

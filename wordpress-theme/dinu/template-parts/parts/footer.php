@@ -14,7 +14,7 @@ $dinu_col = function ( $location, $key ) {
 		$href = ( '/' === $l[1] && is_front_page() ) ? '#hero' : dinu_link( $l[1] );
 		echo '<a href="' . esc_url( $href ) . '">' . esc_html( $l[0] ) . '</a>';
 		if ( '/' === $l[1] && dinu_show_work() ) {
-			echo '<a href="' . esc_url( get_post_type_archive_link( 'dinu_project' ) ) . '">' . esc_html__( 'Work', 'dinu' ) . '</a>';
+			echo '<a href="' . esc_url( get_post_type_archive_link( 'dinu_project' ) ) . '">' . esc_html( dinu_opt( 'l_work' ) ) . '</a>';
 		}
 	}
 };
@@ -41,11 +41,11 @@ $dinu_col = function ( $location, $key ) {
 		</div>
 		<div>
 			<h2><?php echo esc_html( dinu_opt( 'foot_pages' ) ); ?></h2>
-			<?php $dinu_col( 'footer_pages', 'foot_pages_links' ); ?>
+			<?php $dinu_col( 'dinu_footer_pages', 'foot_pages_links' ); ?>
 		</div>
 		<div>
 			<h2><?php echo esc_html( dinu_opt( 'foot_site' ) ); ?></h2>
-			<?php $dinu_col( 'footer_site', 'foot_site_links' ); ?>
+			<?php $dinu_col( 'dinu_footer_site', 'foot_site_links' ); ?>
 		</div>
 		<div>
 			<h2><?php echo esc_html( dinu_opt( 'foot_else' ) ); ?></h2>

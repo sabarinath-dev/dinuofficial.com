@@ -40,7 +40,7 @@ foreach ( $dinu_ids as $dinu_id ) {
 				<template class="post-tpl" data-id="<?php echo (int) $dinu_id; ?>" data-cat="<?php echo esc_attr( dinu_post_cat( $dinu_id ) ); ?>" data-featured="<?php echo $dinu_id === $dinu_feat ? '1' : '0'; ?>" data-big="<?php echo esc_attr( dinu_post_card( $dinu_id, true ) ); ?>"><?php echo dinu_post_card( $dinu_id, false, 0, '0s' ); // phpcs:ignore ?></template>
 			<?php endforeach; ?>
 		<?php else : ?>
-			<p class="pg-intro"><?php esc_html_e( 'No articles yet.', 'dinu' ); ?></p>
+			<p class="pg-intro"><?php echo esc_html( dinu_opt( 'l_no_posts' ) ); ?></p>
 		<?php endif; ?>
 	</section>
 </main>

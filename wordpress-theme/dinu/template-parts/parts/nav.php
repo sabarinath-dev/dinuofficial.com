@@ -5,16 +5,16 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <nav id="nav">
-	<a href="#main" class="skip"><?php esc_html_e( 'Skip to content', 'dinu' ); ?></a>
+	<a href="#main" class="skip"><?php echo esc_html( dinu_opt( 'l_skip_content' ) ); ?></a>
 	<div class="nav-in glass">
 		<?php get_template_part( 'template-parts/parts/logo' ); ?>
 		<div class="links" id="nav-links">
 			<?php
-			if ( has_nav_menu( 'primary' ) ) {
-				wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'items_wrap' => '<ul>%3$s</ul>', 'link_after' => '<i></i>', 'depth' => 1, 'fallback_cb' => false ) );
+			if ( has_nav_menu( 'dinu_main' ) ) {
+				wp_nav_menu( array( 'theme_location' => 'dinu_main', 'container' => false, 'items_wrap' => '<ul>%3$s</ul>', 'link_after' => '<i></i>', 'depth' => 1, 'fallback_cb' => false ) );
 			} else {
 				if ( dinu_show_work() ) {
-					echo '<a href="' . esc_url( is_front_page() ? '#projects' : get_post_type_archive_link( 'dinu_project' ) ) . '"' . ( is_post_type_archive( 'dinu_project' ) || is_singular( 'dinu_project' ) ? ' class="active"' : '' ) . '>' . esc_html__( 'Work', 'dinu' ) . '<i></i></a>';
+					echo '<a href="' . esc_url( is_front_page() ? '#projects' : get_post_type_archive_link( 'dinu_project' ) ) . '"' . ( is_post_type_archive( 'dinu_project' ) || is_singular( 'dinu_project' ) ? ' class="active"' : '' ) . '>' . esc_html( dinu_opt( 'l_work' ) ) . '<i></i></a>';
 				}
 				foreach ( dinu_list( dinu_opt( 'nav_links' ) ) as $dinu_l ) {
 					$dinu_l = array_pad( (array) $dinu_l, 2, '' );
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 		<div class="nav-r">
 			<a href="<?php echo esc_url( dinu_contact_url() ); ?>" class="talk btn-red"><?php echo esc_html( dinu_opt( 'nav_cta' ) ); ?></a>
-			<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="<?php esc_attr_e( 'Open menu', 'dinu' ); ?>" data-close="<?php esc_attr_e( 'Close menu', 'dinu' ); ?>"><span></span></button>
+			<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="<?php echo esc_attr( dinu_opt( 'l_menu_open' ) ); ?>" data-close="<?php echo esc_attr( dinu_opt( 'l_menu_close' ) ); ?>"><span></span></button>
 		</div>
 	</div>
 </nav>

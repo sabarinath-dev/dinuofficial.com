@@ -4,7 +4,7 @@ status_header( 404 );
 get_header();
 ?>
 <main class="page nf" id="main">
-	<?php dinu_page_hero( '404', __( 'Page not found.', 'dinu' ), __( 'The page you were looking for has moved or never existed.', 'dinu' ), array( home_url( '/' ), __( 'Back home', 'dinu' ) ) ); ?>
+	<?php dinu_page_hero( '404', dinu_opt( 'l_404_title' ), dinu_opt( 'l_404_text' ), array( home_url( '/' ), dinu_opt( 'l_404_back' ) ) ); ?>
 </main>
 <?php
 get_footer();

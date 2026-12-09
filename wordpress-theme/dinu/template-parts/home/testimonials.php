@@ -23,8 +23,8 @@ $dinu_json = array_map( function ( $t ) { return array( 'quote' => $t['quote'], 
 				<?php endforeach; ?>
 			</div>
 			<div class="tst-btns">
-				<button class="chip rnd" aria-label="<?php esc_attr_e( 'Previous', 'dinu' ); ?>"><?php echo dinu_arrow_right(); // phpcs:ignore ?></button>
-				<button class="chip rnd" aria-label="<?php esc_attr_e( 'Next', 'dinu' ); ?>"><?php echo dinu_arrow_right(); // phpcs:ignore ?></button>
+				<button class="chip rnd" aria-label="<?php echo esc_attr( dinu_opt( 'l_prev' ) ); ?>"><?php echo dinu_arrow_right(); // phpcs:ignore ?></button>
+				<button class="chip rnd" aria-label="<?php echo esc_attr( dinu_opt( 'l_next' ) ); ?>"><?php echo dinu_arrow_right(); // phpcs:ignore ?></button>
 			</div>
 		</div>
 		<script type="application/json" id="tstData"><?php echo wp_json_encode( $dinu_json, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE ); ?></script>

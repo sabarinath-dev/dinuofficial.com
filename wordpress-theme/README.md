@@ -14,13 +14,13 @@ The dinuofficial.com site as a classic WordPress theme. It reuses the same CSS, 
    - permalinks = `/blog/%postname%/`, if they were still "Plain"
 
    You can run the import again from **Dinu Site > Text, images & SEO > Import / Export**. It only adds what is missing and never overwrites your edits.
-4. Add the menus under **Appearance > Menus** if you want: "Main navigation", "Footer: Pages column" and "Footer: On this site column". Until you do, the links from the Dinu Site settings are used.
+4. Add the menus under **Appearance > Menus** if you want: "Dinu: main navigation", "Dinu: footer Pages column" and "Dinu: footer On this site column". Until you do, the links from the Dinu Site settings are used. Menus from a previous theme are not picked up. A menu link to a page whose slug matches a home section (about, services, process, faq...) jumps to that section.
 
 ## Where to edit what
 
 | What | Where |
 |---|---|
-| Name, intro, about text, hero, contact details, socials, form text, blog text, ability card, SEO, share image, Search Console / Bing codes | **Dinu Site > Text, images & SEO** (tabs) |
+| Name, intro, about text, hero, contact details, socials, form text, blog text, ability card, SEO, share image, Search Console / Bing codes, and every small label (form fields, contact captions, buttons, pop-ups, 404 page) | **Dinu Site > Text, images & SEO** (tabs) |
 | Services, Why work with me, Process steps, Skills, Tools, Testimonials, FAQ, Projects | **Dinu Site > (list name)**. Drag order with the Order field. Each item has its own fields. |
 | Colours (all 11 site colours), fonts (any Google Font), motion (on/off, speeds, intro loader, shard gap, tilt, scatter, particles, cursor, grain, glow orbs, scroll reveal, card swing, rail ease, testimonial and marquee speed) | **Appearance > Customize > Dinu: design & motion** (live preview) |
 | Home page sections: turn on or off, drag to reorder | **Appearance > Customize > Dinu: design & motion > Home sections** |

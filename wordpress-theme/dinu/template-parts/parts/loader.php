@@ -38,5 +38,5 @@ $dinu_words  = preg_split( '/\s+/', trim( (string) dinu_opt( 'loader_words' ) ) 
 	<svg class="ld-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="58" y1="0" x2="42" y2="100" pathLength="1"></line></svg>
 	<p class="ld-meta" aria-hidden="true"><span><?php echo esc_html( dinu_opt( 'name' ) ); ?></span><b id="ldPct">000</b></p>
 	<div class="ld-bar" id="ldBar" aria-hidden="true"></div>
-	<button type="button" class="ld-skip" id="ldSkip"><?php esc_html_e( 'Skip intro', 'dinu' ); ?><kbd>Esc</kbd></button>
+	<button type="button" class="ld-skip" id="ldSkip"><?php echo esc_html( dinu_opt( 'l_skip_intro' ) ); ?><kbd>Esc</kbd></button>
 </div>

@@ -100,20 +100,20 @@ function dinu_contact_details() {
 		</div>
 		<div class="c-item glass card" data-reveal=""<?php echo dinu_d( '.06s' ); // phpcs:ignore ?>><span class="spot"></span>
 			<span class="c-ic"><?php echo dinu_icon( 'mail' ); // phpcs:ignore ?></span>
-			<div><small><?php esc_html_e( 'Email', 'dinu' ); ?></small><a href="<?php echo esc_url( 'mailto:' . dinu_opt( 'email' ) ); ?>"><?php echo esc_html( dinu_opt( 'email' ) ); ?></a></div>
-			<button class="chip copy" data-copy="<?php echo esc_attr( dinu_opt( 'email' ) ); ?>"><?php esc_html_e( 'Copy', 'dinu' ); ?></button>
+			<div><small><?php echo esc_html( dinu_opt( 'l_email' ) ); ?></small><a href="<?php echo esc_url( 'mailto:' . dinu_opt( 'email' ) ); ?>"><?php echo esc_html( dinu_opt( 'email' ) ); ?></a></div>
+			<button class="chip copy" data-copy="<?php echo esc_attr( dinu_opt( 'email' ) ); ?>"><?php echo esc_html( dinu_opt( 'l_copy' ) ); ?></button>
 		</div>
 		<a href="<?php echo esc_url( 'tel:' . dinu_opt( 'phone_tel' ) ); ?>" class="c-item glass card" data-reveal=""<?php echo dinu_d( '.12s' ); // phpcs:ignore ?>><span class="spot"></span>
-			<span class="c-ic"><?php echo dinu_icon( 'phone' ); // phpcs:ignore ?></span><div><small><?php esc_html_e( 'Call', 'dinu' ); ?></small><span><?php echo esc_html( dinu_opt( 'phone_display' ) ); ?></span></div>
+			<span class="c-ic"><?php echo dinu_icon( 'phone' ); // phpcs:ignore ?></span><div><small><?php echo esc_html( dinu_opt( 'l_call' ) ); ?></small><span><?php echo esc_html( dinu_opt( 'phone_display' ) ); ?></span></div>
 		</a>
 		<a href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener noreferrer" class="c-item glass card wa" data-reveal=""<?php echo dinu_d( '.18s' ); // phpcs:ignore ?>><span class="spot"></span>
-			<span class="c-ic"><?php echo dinu_icon( 'wa' ); // phpcs:ignore ?></span><div><small>WhatsApp</small><span><?php esc_html_e( 'Chat now', 'dinu' ); ?></span></div>
+			<span class="c-ic"><?php echo dinu_icon( 'wa' ); // phpcs:ignore ?></span><div><small><?php echo esc_html( dinu_opt( 'l_whatsapp' ) ); ?></small><span><?php echo esc_html( dinu_opt( 'l_chat' ) ); ?></span></div>
 		</a>
 		<div class="c-item glass card" data-reveal=""<?php echo dinu_d( '.24s' ); // phpcs:ignore ?>><span class="spot"></span>
-			<span class="c-ic"><?php echo dinu_icon( 'pin' ); // phpcs:ignore ?></span><div><small><?php esc_html_e( 'Based in', 'dinu' ); ?></small><span><?php echo esc_html( dinu_opt( 'location' ) ); ?></span><small class="sub"><?php echo esc_html( dinu_opt( 'timezone' ) ); ?> · <?php esc_html_e( 'works remotely', 'dinu' ); ?></small></div>
+			<span class="c-ic"><?php echo dinu_icon( 'pin' ); // phpcs:ignore ?></span><div><small><?php echo esc_html( dinu_opt( 'l_based' ) ); ?></small><span><?php echo esc_html( dinu_opt( 'location' ) ); ?></span><small class="sub"><?php echo esc_html( dinu_opt( 'timezone' ) ); ?> · <?php echo esc_html( dinu_opt( 'l_remote' ) ); ?></small></div>
 		</div>
 		<div class="c-item glass card" data-reveal=""<?php echo dinu_d( '.3s' ); // phpcs:ignore ?>><span class="spot"></span>
-			<span class="c-ic"><?php echo dinu_icon( 'clock' ); // phpcs:ignore ?></span><div><small><?php esc_html_e( 'Response time', 'dinu' ); ?></small><span><?php echo esc_html( dinu_opt( 'response_time' ) ); ?></span></div>
+			<span class="c-ic"><?php echo dinu_icon( 'clock' ); // phpcs:ignore ?></span><div><small><?php echo esc_html( dinu_opt( 'l_response' ) ); ?></small><span><?php echo esc_html( dinu_opt( 'response_time' ) ); ?></span></div>
 		</div>
 		<div class="socials" data-reveal=""<?php echo dinu_d( '.36s' ); // phpcs:ignore ?>>
 			<?php foreach ( dinu_list( dinu_opt( 'socials' ) ) as $s ) : $s = array_pad( (array) $s, 3, '' ); ?>
@@ -138,21 +138,21 @@ function dinu_contact_form() {
 	?>
 	<form class="enq">
 		<div class="row2">
-			<div class="field"><label for="fName"><?php esc_html_e( 'Your name *', 'dinu' ); ?></label><input id="fName" name="name" class="input" required placeholder="<?php esc_attr_e( 'Your name', 'dinu' ); ?>" type="text" autocomplete="name"></div>
-			<div class="field"><label for="fEmail"><?php esc_html_e( 'Email *', 'dinu' ); ?></label><input id="fEmail" name="email" class="input" required placeholder="you@example.com" type="email" autocomplete="email"></div>
+			<div class="field"><label for="fName"><?php echo esc_html( dinu_opt( 'l_f_name' ) ); ?></label><input id="fName" name="name" class="input" required placeholder="<?php echo esc_attr( dinu_opt( 'l_f_name_ph' ) ); ?>" type="text" autocomplete="name"></div>
+			<div class="field"><label for="fEmail"><?php echo esc_html( dinu_opt( 'l_f_email' ) ); ?></label><input id="fEmail" name="email" class="input" required placeholder="<?php echo esc_attr( dinu_opt( 'l_f_email_ph' ) ); ?>" type="email" autocomplete="email"></div>
 		</div>
 		<div class="row2">
-			<div class="field"><label for="fPhone"><?php esc_html_e( 'Phone', 'dinu' ); ?> <em><?php esc_html_e( '(optional)', 'dinu' ); ?></em></label><input id="fPhone" name="phone" class="input" placeholder="+00 00000 00000" type="tel" autocomplete="tel"></div>
-			<div class="field"><label for="fTopic"><?php esc_html_e( "What's it about? *", 'dinu' ); ?></label>
+			<div class="field"><label for="fPhone"><?php echo esc_html( dinu_opt( 'l_f_phone' ) ); ?> <em><?php echo esc_html( dinu_opt( 'l_f_optional' ) ); ?></em></label><input id="fPhone" name="phone" class="input" placeholder="<?php echo esc_attr( dinu_opt( 'l_f_phone_ph' ) ); ?>" type="tel" autocomplete="tel"></div>
+			<div class="field"><label for="fTopic"><?php echo esc_html( dinu_opt( 'l_f_topic' ) ); ?></label>
 				<div class="sel"><select id="fTopic" name="topic" class="input" required>
-					<option value="" disabled selected><?php esc_html_e( 'Choose a topic', 'dinu' ); ?></option>
+					<option value="" disabled selected><?php echo esc_html( dinu_opt( 'l_f_choose' ) ); ?></option>
 					<?php foreach ( dinu_list( dinu_opt( 'enq_topics' ) ) as $t ) : ?><option><?php echo esc_html( $t ); ?></option><?php endforeach; ?>
 				</select></div>
 			</div>
 		</div>
-		<fieldset class="field"><legend><?php esc_html_e( 'Timeline', 'dinu' ); ?></legend><?php dinu_pills( 'timeline', $tl, $def ); ?></fieldset>
-		<fieldset class="field"><legend><?php esc_html_e( 'Budget', 'dinu' ); ?> <em><?php esc_html_e( '(optional)', 'dinu' ); ?></em></legend><?php dinu_pills( 'budget', dinu_list( dinu_opt( 'enq_budgets' ) ), '' ); ?></fieldset>
-		<div class="field"><label for="fMsg"><?php esc_html_e( 'Message *', 'dinu' ); ?></label><textarea id="fMsg" name="message" class="input" required rows="5" placeholder="<?php echo esc_attr( dinu_opt( 'form_message_ph' ) ); ?>"></textarea></div>
+		<fieldset class="field"><legend><?php echo esc_html( dinu_opt( 'l_f_timeline' ) ); ?></legend><?php dinu_pills( 'timeline', $tl, $def ); ?></fieldset>
+		<fieldset class="field"><legend><?php echo esc_html( dinu_opt( 'l_f_budget' ) ); ?> <em><?php echo esc_html( dinu_opt( 'l_f_optional' ) ); ?></em></legend><?php dinu_pills( 'budget', dinu_list( dinu_opt( 'enq_budgets' ) ), '' ); ?></fieldset>
+		<div class="field"><label for="fMsg"><?php echo esc_html( dinu_opt( 'l_f_message' ) ); ?></label><textarea id="fMsg" name="message" class="input" required rows="5" placeholder="<?php echo esc_attr( dinu_opt( 'form_message_ph' ) ); ?>"></textarea></div>
 		<div class="form-end">
 			<button type="submit" class="liquid" data-liquid="<?php echo esc_attr( dinu_opt( 'form_submit' ) ); ?>" style="width:260px;height:60px"></button>
 			<button type="button" class="text-link"><?php echo esc_html( dinu_opt( 'form_email' ) ); ?> <?php echo dinu_arrow_right(); // phpcs:ignore ?></button>

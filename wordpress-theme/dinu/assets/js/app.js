@@ -160,7 +160,7 @@
     function open() {
       if (phase !== "closed") return;
       mode = hasWebGL() ? "3d" : "lite"; up = false; pct = 0; openedAt = performance.now();
-      ov = h(`<div class="ab-ov is-loading" role="dialog" aria-modal="true" aria-label="Ability card">
+      ov = h(`<div class="ab-ov is-loading" role="dialog" aria-modal="true" aria-label="${esc(T.cardTitle || "Ability card")}">
         <button type="button" class="ab-close${mode === "3d" ? " on3d" : ""}">${esc(T.close || "Close")} <span aria-hidden="true">×</span></button>
         <div class="ab-load"><span class="ab-load-name">${esc(C.name)}</span><span class="ab-load-line"><i style="width:0%"></i></span><span class="ab-load-row"><span>${esc(T.loading)}</span><b>000%</b></span></div>
       </div>`);
